@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ליווי אישי — צרבת ורפלוקס</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<template id="__bundler_thumbnail" data-bg-color="#f5efe6">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 70 C 78 50, 50 60, 50 90 C 50 120, 100 150, 100 150 C 100 150, 150 120, 150 90 C 150 60, 122 50, 100 70 Z" fill="none" stroke="#36492f" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M100 110 C 105 95, 120 88, 135 92 C 130 110, 115 118, 100 115 Z" fill="#8a9d7a"/>
+    <path d="M75 120 C 90 112, 110 112, 125 120" fill="none" stroke="#8a9d7a" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</template>
+<style>
+  :root{
+    --bg:        #f5efe6;        /* warm beige */
+    --bg-2:      #faf7f2;        /* off-white */
+    --paper:     #ffffff;
+    --ink:       #16202b;        /* dark navy/charcoal */
+    --ink-soft:  #2a3744;
+    --muted:     #6c7682;
+    --line:      #e6dcce;
+    --line-2:    #efe8dc;
+    --green:     #4f6b52;        /* warm sage */
+    --green-deep:#36492f;
+    --green-soft:#dde4d6;
+    --gold:      #c9a66b;
+    --gold-deep: #a4823f;
+    --wa:        #1f8a5b;        /* WhatsApp soft dark green */
+    --wa-deep:   #166b46;
+    --shadow-sm: 0 1px 2px rgba(20,28,40,.04), 0 2px 8px rgba(20,28,40,.04);
+    --shadow:    0 6px 18px rgba(20,28,40,.06), 0 24px 60px -28px rgba(20,28,40,.18);
+    --shadow-lg: 0 12px 30px rgba(20,28,40,.08), 0 50px 100px -40px rgba(20,28,40,.25);
+    --r-sm: 14px;
+    --r:    22px;
+    --r-lg: 32px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Heebo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:400;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:'Frank Ruhl Libre',Georgia,serif; font-weight:500; color:var(--ink); margin:0; letter-spacing:-.01em; text-wrap:balance}
+  h1{font-size:clamp(38px,5.6vw,72px); line-height:1.04; font-weight:700}
+  h2{font-size:clamp(30px,3.6vw,48px); line-height:1.1; font-weight:500}
+  h3{font-size:clamp(20px,1.6vw,24px); line-height:1.25; font-weight:600; font-family:'Heebo',sans-serif; letter-spacing:-.005em}
+  p{margin:0; text-wrap:pretty}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 28px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12.5px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--green-deep); font-weight:600;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--gold)}
+
+  /* ============== NAV ============== */
+  nav.top{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(140%) blur(14px);
+    background:rgba(245,239,230,.82);
+    border-bottom:1px solid rgba(20,28,40,.06);
+  }
+  nav.top .row{
+    display:flex; align-items:center; justify-content:space-between;
+    height:108px;
+  }
+  .brand{display:flex; align-items:center; gap:12px; font-weight:600}
+  .brand img.logo{height:78px; width:auto; display:block}
+  footer .brand img.logo{height:104px; background:#f5efe6; padding:8px 18px; border-radius:16px}
+  .brand .mark{
+    width:38px; height:38px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--green) 0%, var(--green-deep) 70%);
+    display:grid; place-items:center; color:#f5efe6;
+    font-family:'Frank Ruhl Libre',serif; font-size:18px; font-weight:700;
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.06), 0 4px 14px rgba(54,73,47,.25);
+  }
+  .brand .name{font-family:'Frank Ruhl Libre',serif; font-size:20px; font-weight:700; letter-spacing:-.01em}
+  .brand .tag{font-size:12px; color:var(--muted); margin-top:-2px}
+  .navlinks{display:flex; gap:34px; font-size:14.5px; color:var(--ink-soft)}
+  .navlinks a{position:relative; padding:6px 0; transition:color .2s}
+  .navlinks a:hover{color:var(--green-deep)}
+  @media (max-width:880px){ .navlinks{display:none} }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:13px 22px; border-radius:999px;
+    font-weight:600; font-size:15px;
+    border:1px solid transparent; cursor:pointer;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s, color .2s;
+    font-family:inherit;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--green-deep); color:#f7f2e8; box-shadow:0 6px 18px -4px rgba(54,73,47,.5)}
+  .btn-primary:hover{transform:translateY(-1px); background:#2c3c25; box-shadow:0 10px 26px -6px rgba(54,73,47,.6)}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:rgba(20,28,40,.18)}
+  .btn-ghost:hover{background:rgba(20,28,40,.04); border-color:rgba(20,28,40,.32)}
+  .btn-gold{background:var(--ink); color:#f6efe1}
+  .btn .arrow{display:inline-block; transition:transform .2s}
+  .btn:hover .arrow{transform:translateX(-4px)}
+
+  /* ============== HERO ============== */
+  .hero{
+    position:relative;
+    padding:64px 0 100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(900px 480px at 8% 0%, rgba(201,166,107,.16), transparent 60%),
+      radial-gradient(700px 420px at 100% 30%, rgba(79,107,82,.10), transparent 60%);
+    pointer-events:none;
+  }
+  .hero .grid{
+    position:relative;
+    display:grid; grid-template-columns:1.05fr .95fr; gap:72px; align-items:center;
+  }
+  @media (max-width:980px){ .hero .grid{grid-template-columns:1fr; gap:40px} .hero{padding:36px 0 60px} }
+  .hero h1 strong{color:var(--green-deep); font-weight:700}
+  .hero .lede{
+    color:var(--ink-soft); font-size:clamp(17px,1.35vw,20px); line-height:1.7;
+    max-width:560px; margin-top:22px;
+  }
+  .hero .ctas{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap}
+  .hero .trust{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px 28px;
+    margin-top:42px; max-width:560px;
+  }
+  .trust-item{display:flex; align-items:center; gap:12px; font-size:14.5px; color:var(--ink-soft); font-weight:500}
+  .trust-item .dot{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--green-soft); color:var(--green-deep);
+    display:grid; place-items:center; flex:0 0 auto;
+  }
+  .trust-item svg{width:14px; height:14px}
+
+  .hero-photo{
+    position:relative; aspect-ratio: 4/5;
+    border-radius:var(--r-lg);
+    overflow:hidden;
+    box-shadow:var(--shadow-lg);
+    background:#ddd;
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover; object-position:center 18%}
+  .hero-photo::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(200deg, transparent 55%, rgba(22,32,43,.18) 100%);
+  }
+  .hero-card{
+    position:absolute; right:auto; left:-22px; bottom:24px;
+    background:var(--paper); padding:18px 22px; border-radius:18px;
+    box-shadow:var(--shadow); display:flex; align-items:center; gap:14px;
+    max-width:300px;
+  }
+  .hero-card .ico{
+    width:42px; height:42px; border-radius:12px;
+    background:linear-gradient(160deg, #f4e7c8, #d6b67a);
+    display:grid; place-items:center; color:#5b431c;
+  }
+  .hero-card .lbl{font-size:11px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase}
+  .hero-card .val{font-weight:600; font-size:15px; line-height:1.3}
+  .hero-floater{
+    position:absolute; top:30px; right:-18px;
+    background:var(--paper); padding:14px 18px; border-radius:16px;
+    box-shadow:var(--shadow); font-size:13.5px; color:var(--ink-soft);
+    display:flex; align-items:center; gap:10px;
+    border:1px solid rgba(20,28,40,.04);
+  }
+  .hero-floater .pulse{
+    width:10px; height:10px; border-radius:50%; background:var(--green);
+    box-shadow:0 0 0 6px rgba(79,107,82,.15);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{ 50%{box-shadow:0 0 0 12px rgba(79,107,82,0)} }
+
+  /* ============== SECTION COMMON ============== */
+  section.s{padding:110px 0; position:relative}
+  @media (max-width:760px){ section.s{padding:72px 0} }
+  .s-head{max-width:760px; margin:0 0 56px}
+  .s-head .eyebrow{margin-bottom:16px}
+  .s-head p.sub{color:var(--muted); font-size:18px; margin-top:18px; line-height:1.7}
+
+  /* ============== PAIN ============== */
+  .pain{background:var(--bg-2)}
+  .pain-grid{
+    display:grid; grid-template-columns: 1.1fr 1fr; gap:60px; align-items:start;
+  }
+  @media (max-width:980px){ .pain-grid{grid-template-columns:1fr} }
+  .pain-cards{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  @media (max-width:560px){ .pain-cards{grid-template-columns:1fr} }
+  .pain-card{
+    background:var(--paper); padding:22px 22px 24px;
+    border:1px solid var(--line-2); border-radius:var(--r-sm);
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .pain-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-sm); border-color:var(--line)}
+  .pain-card .num{
+    font-family:'Frank Ruhl Libre',serif; font-size:14px; color:var(--gold-deep);
+    letter-spacing:.06em; font-weight:700;
+  }
+  .pain-card h4{font-family:'Heebo',sans-serif; font-size:16px; font-weight:600; margin:6px 0 0; color:var(--ink); line-height:1.45}
+  .pain-photo{
+    position:relative; aspect-ratio:4/5;
+    border-radius:var(--r-lg); overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .pain-photo img{width:100%; height:100%; object-fit:cover}
+  .pain-photo::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(20,28,40,.45));
+  }
+  .pain-photo .quote{
+    position:absolute; bottom:24px; right:24px; left:24px;
+    color:#f6efe1; font-family:'Frank Ruhl Libre',serif;
+    font-size:22px; line-height:1.4; text-shadow:0 2px 12px rgba(0,0,0,.35);
+  }
+
+  /* ============== EDUCATIONAL ============== */
+  .edu{background:var(--bg)}
+  .edu-grid{
+    display:grid; grid-template-columns:1fr 1.1fr; gap:60px; align-items:center;
+  }
+  @media (max-width:980px){ .edu-grid{grid-template-columns:1fr} }
+  .edu-img{
+    background:linear-gradient(180deg,#fbf6ee,#f4ead9);
+    border-radius:var(--r-lg);
+    overflow:hidden; aspect-ratio:16/10;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .edu-img img{width:100%; height:100%; object-fit:cover}
+  .edu p.body{font-size:18px; line-height:1.85; color:var(--ink-soft); max-width:560px}
+  .edu .term{
+    margin-top:26px; padding:18px 20px;
+    background:var(--bg-2); border:1px dashed var(--line); border-radius:14px;
+    display:flex; gap:14px; align-items:flex-start; max-width:560px;
+  }
+  .edu .term .pill{
+    flex:0 0 auto; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    background:var(--ink); color:#f6efe1; padding:6px 10px; border-radius:999px;
+    font-weight:600;
+  }
+  .edu .term span{font-size:14.5px; color:var(--ink-soft)}
+  .edu .term b{color:var(--ink)}
+
+  /* ============== STORY ============== */
+  .story{
+    background:linear-gradient(180deg, var(--bg) 0%, #efe6d6 100%);
+    position:relative;
+  }
+  .story-grid{
+    display:grid; grid-template-columns:.9fr 1.1fr; gap:80px; align-items:center;
+  }
+  @media (max-width:980px){ .story-grid{grid-template-columns:1fr; gap:40px} }
+  .story h2{font-size:clamp(34px,4vw,56px); line-height:1.08}
+  .story-text p{font-size:18px; line-height:1.85; color:var(--ink-soft); margin-top:20px; max-width:560px}
+  .story-photo{
+    aspect-ratio:4/5; border-radius:var(--r-lg); overflow:hidden;
+    box-shadow:var(--shadow-lg); position:relative;
+  }
+  .story-photo img{width:100%; height:100%; object-fit:cover; object-position:center 25%}
+  .story-quote{
+    position:absolute; left:-30px; top:40px;
+    font-family:'Frank Ruhl Libre',serif; font-size:140px; line-height:.6;
+    color:var(--gold); opacity:.7;
+  }
+
+  /* ============== METHOD ============== */
+  .method{background:var(--ink); color:#f4ecdb}
+  .method h2, .method h3{color:#f6efe1}
+  .method .eyebrow{color:#d6c08b}
+  .method .eyebrow::before{background:var(--gold)}
+  .method .s-head p.sub{color:#bdb09a}
+  .steps{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+    counter-reset:step;
+  }
+  @media (max-width:980px){ .steps{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr} }
+  .step{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:var(--r); padding:30px 26px 32px;
+    transition:transform .25s, background .25s, border-color .25s;
+    position:relative; overflow:hidden;
+  }
+  .step:hover{transform:translateY(-4px); background:rgba(255,255,255,.07); border-color:rgba(201,166,107,.4)}
+  .step .n{
+    font-family:'Frank Ruhl Libre',serif; font-weight:500;
+    font-size:64px; line-height:1; color:var(--gold);
+    margin-bottom:18px; display:block;
+  }
+  .step h3{font-size:21px; margin-bottom:10px}
+  .step p{color:#c4b8a4; font-size:14.5px; line-height:1.65}
+  .method-imgs{
+    margin-top:60px;
+    display:grid; grid-template-columns:1.3fr 1fr; gap:18px;
+    border-radius:var(--r); overflow:hidden;
+  }
+  @media (max-width:760px){ .method-imgs{grid-template-columns:1fr} }
+  .method-imgs > div{aspect-ratio:16/10; overflow:hidden; border-radius:var(--r); background:#222}
+  .method-imgs img{width:100%; height:100%; object-fit:cover}
+
+  /* ============== BEFORE / AFTER ============== */
+  .ba{background:var(--bg-2)}
+  .ba-cards{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:stretch}
+  @media (max-width:760px){ .ba-cards{grid-template-columns:1fr} }
+  .ba-card{
+    background:var(--paper); border:1px solid var(--line-2);
+    border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow-sm);
+    display:flex; flex-direction:column;
+  }
+  .ba-card .ph{aspect-ratio:16/10; overflow:hidden; background:#ddd}
+  .ba-card .ph img{width:100%; height:100%; object-fit:cover}
+  .ba-card .body{padding:30px}
+  .ba-card .label{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:6px 12px; border-radius:999px;
+    font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .ba-card.before .label{background:#f3e9dd; color:#8a5b32}
+  .ba-card.after  .label{background:var(--green-soft); color:var(--green-deep)}
+  .ba-card h3{margin:14px 0 10px; font-size:24px; font-family:'Frank Ruhl Libre',serif; font-weight:600}
+  .ba-card p{color:var(--ink-soft); font-size:15.5px; line-height:1.7}
+  .ba-arrow{
+    display:flex; align-items:center; justify-content:center;
+    margin:24px 0; gap:10px; color:var(--gold-deep); font-weight:600;
+    font-size:13px; letter-spacing:.18em; text-transform:uppercase;
+  }
+  .ba-arrow .ln{flex:1; height:1px; background:var(--line); max-width:200px}
+
+  /* ============== TESTIMONIALS ============== */
+  .test{background:var(--bg)}
+  .test-card{
+    background:var(--paper); border-radius:var(--r-lg);
+    box-shadow:var(--shadow);
+    display:grid; grid-template-columns:.85fr 1.15fr; align-items:stretch;
+    overflow:hidden;
+    border:1px solid var(--line-2);
+  }
+  @media (max-width:760px){ .test-card{grid-template-columns:1fr} }
+  .test-card .ph{background:#eee; aspect-ratio:4/5}
+  .test-card .ph img{width:100%; height:100%; object-fit:cover}
+  .test-card .body{padding:48px 44px; display:flex; flex-direction:column; justify-content:center; gap:20px}
+  @media (max-width:760px){ .test-card .body{padding:30px} }
+  .test-card .marks{font-family:'Frank Ruhl Libre',serif; color:var(--gold); font-size:54px; line-height:.5; height:24px}
+  .test-card blockquote{margin:0; font-family:'Frank Ruhl Libre',serif; font-size:22px; line-height:1.55; color:var(--ink); font-weight:400}
+  .test-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+  .test-tag{
+    font-size:13px; padding:8px 14px; border-radius:999px;
+    background:var(--bg-2); color:var(--ink-soft); border:1px solid var(--line-2);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .test-tag.b{background:#fbf1e3; color:#8a5b32; border-color:#efddc1}
+  .test-tag.a{background:var(--green-soft); color:var(--green-deep); border-color:#cad6c2}
+  .test-card .who{display:flex; align-items:center; gap:14px; padding-top:14px; border-top:1px solid var(--line-2)}
+  .test-card .who .av{
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(135deg,#dac9a8,#a4823f); color:#fff;
+    display:grid; place-items:center; font-weight:700; font-size:16px;
+  }
+  .test-card .who .nm{font-weight:600}
+  .test-card .who .meta{font-size:13px; color:var(--muted)}
+  .test-note{
+    margin-top:22px; font-size:13px; color:var(--muted); text-align:center;
+  }
+
+  /* ============== INCLUDES ============== */
+  .incl{background:var(--bg-2)}
+  .incl-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media (max-width:880px){ .incl-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .incl-grid{grid-template-columns:1fr} }
+  .incl-card{
+    background:var(--paper); padding:28px;
+    border-radius:var(--r); border:1px solid var(--line-2);
+    transition:transform .2s, box-shadow .2s;
+    display:flex; gap:16px; align-items:flex-start;
+  }
+  .incl-card:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
+  .incl-card .ico{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--green-soft); color:var(--green-deep);
+    display:grid; place-items:center; flex:0 0 auto;
+  }
+  .incl-card h4{font-family:'Heebo',sans-serif; font-size:16.5px; font-weight:600; margin:0 0 4px; line-height:1.35}
+  .incl-card p{color:var(--muted); font-size:14px; line-height:1.55}
+
+  /* ============== WHY ============== */
+  .why{background:var(--bg)}
+  .why-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:center}
+  @media (max-width:980px){ .why-grid{grid-template-columns:1fr} }
+  .why-list{display:flex; flex-direction:column; gap:14px}
+  .why-item{
+    background:var(--paper); border:1px solid var(--line-2); border-radius:var(--r-sm);
+    padding:22px 24px; display:flex; gap:18px; align-items:center;
+    transition:transform .2s, border-color .2s;
+  }
+  .why-item:hover{transform:translateX(-4px); border-color:var(--gold)}
+  .why-item .n{
+    flex:0 0 auto;
+    font-family:'Frank Ruhl Libre',serif; font-size:28px; color:var(--gold-deep);
+    width:48px; height:48px; border-radius:50%;
+    background:var(--bg); display:grid; place-items:center; font-weight:600;
+  }
+  .why-item p{font-size:16.5px; font-weight:500; color:var(--ink); line-height:1.4}
+  .why-photo{aspect-ratio:4/5; border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-lg)}
+  .why-photo img{width:100%; height:100%; object-fit:cover}
+
+  /* ============== CTA ============== */
+  .cta{
+    background:linear-gradient(180deg, var(--green-deep) 0%, #243319 100%);
+    color:#f4ecdb; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .cta::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(600px 300px at 20% 0%, rgba(201,166,107,.18), transparent 60%),
+      radial-gradient(600px 400px at 80% 100%, rgba(201,166,107,.12), transparent 60%);
+    pointer-events:none;
+  }
+  .cta .wrap{position:relative}
+  .cta h2{color:#f6efe1; font-size:clamp(34px,4.2vw,56px); max-width:900px; margin:0 auto}
+  .cta p.l{color:#cdc1a8; font-size:18px; max-width:600px; margin:22px auto 0; line-height:1.7}
+  .cta .btn-primary{background:var(--gold); color:#2a1f0a; box-shadow:0 12px 30px -6px rgba(201,166,107,.5); margin-top:36px; padding:18px 32px; font-size:16px}
+  .cta .btn-primary:hover{background:#d8b878; transform:translateY(-2px)}
+  .cta .small{margin-top:22px; font-size:14px; color:#a89c80}
+
+  /* ============== FAQ ============== */
+  .faq{background:var(--bg-2)}
+  .faq-grid{display:grid; grid-template-columns:.5fr 1fr; gap:60px; align-items:start}
+  @media (max-width:880px){ .faq-grid{grid-template-columns:1fr} }
+  .faq-list{display:flex; flex-direction:column; gap:12px}
+  details.q{
+    background:var(--paper); border:1px solid var(--line-2);
+    border-radius:var(--r-sm); padding:0; transition:border-color .2s, box-shadow .2s;
+    overflow:hidden;
+  }
+  details.q[open]{border-color:var(--green); box-shadow:var(--shadow-sm)}
+  details.q summary{
+    list-style:none; cursor:pointer;
+    padding:22px 26px;
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    font-weight:600; font-size:16.5px; color:var(--ink);
+  }
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary .ic{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--bg); display:grid; place-items:center; flex:0 0 auto;
+    transition:transform .25s, background .25s; color:var(--green-deep);
+  }
+  details.q[open] summary .ic{transform:rotate(45deg); background:var(--green-soft)}
+  details.q .a{padding:0 26px 24px; color:var(--ink-soft); font-size:15.5px; line-height:1.75; max-width:680px}
+  .faq-disclaimer{
+    margin-top:24px; padding:18px 22px;
+    background:var(--bg); border-right:3px solid var(--gold); border-radius:8px;
+    font-size:13.5px; color:var(--muted); line-height:1.65;
+  }
+
+  /* ============== FOOTER ============== */
+  footer{background:var(--ink); color:#bdb09a; padding:80px 0 40px}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:50px; align-items:start}
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr; gap:30px} }
+  footer h4{color:#f4ecdb; font-family:'Heebo',sans-serif; font-size:14px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:16px; font-weight:600}
+  footer .brand .name{color:#f4ecdb}
+  footer .brand .tag{color:#a89c80}
+  footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+  footer ul a{font-size:14.5px; color:#bdb09a; transition:color .2s}
+  footer ul a:hover{color:#f4ecdb}
+  .foot-cta .btn-primary{background:var(--gold); color:#2a1f0a; margin-top:18px}
+  .foot-bottom{
+    margin-top:60px; padding-top:24px; border-top:1px solid rgba(255,255,255,.08);
+    display:flex; justify-content:space-between; align-items:flex-start; gap:30px; flex-wrap:wrap;
+    font-size:12.5px; color:#7d735f; line-height:1.7;
+  }
+  .foot-bottom .disc{max-width:760px}
+
+  /* ===== whatsapp button styles ===== */
+  .btn-wa{background:var(--wa); color:#f4f9f0; box-shadow:0 6px 18px -4px rgba(31,138,91,.45)}
+  .btn-wa:hover{background:var(--wa-deep); transform:translateY(-1px); box-shadow:0 10px 26px -6px rgba(31,138,91,.55)}
+  .btn-wa svg.wa-ic{width:18px; height:18px; flex:0 0 auto}
+
+  /* ===== floating whatsapp ===== */
+  .wa-float{
+    position:fixed; left:22px; bottom:22px; z-index:100;
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 20px 14px 18px; border-radius:999px;
+    background:var(--wa); color:#f4f9f0; font-weight:600; font-size:14.5px;
+    box-shadow:0 10px 28px -6px rgba(31,138,91,.55), 0 4px 12px rgba(0,0,0,.12);
+    transition:transform .2s, box-shadow .2s, background .2s;
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .wa-float:hover{background:var(--wa-deep); transform:translateY(-2px); box-shadow:0 14px 34px -6px rgba(31,138,91,.6), 0 6px 16px rgba(0,0,0,.15)}
+  .wa-float .wa-ic{width:22px; height:22px; flex:0 0 auto}
+  .wa-float .wa-pulse{
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:14px; height:14px; border-radius:50%; background:#7fd3a8;
+    opacity:0; animation:waPulse 2.4s ease-out infinite; pointer-events:none;
+  }
+  @keyframes waPulse{ 0%{opacity:.6; transform:translateY(-50%) scale(.6)} 100%{opacity:0; transform:translateY(-50%) scale(2.6)} }
+  @media (max-width:560px){
+    .wa-float{left:14px; bottom:14px; padding:12px 16px 12px 14px; font-size:13.5px}
+  }
+
+  /* ============== CONTACT ============== */
+  .contact{background:var(--bg); position:relative}
+  .contact-card{
+    background:var(--paper); border:1px solid var(--line-2); border-radius:var(--r-lg);
+    padding:56px clamp(28px,4vw,64px);
+    box-shadow:var(--shadow);
+    display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center;
+  }
+  @media (max-width:880px){ .contact-card{grid-template-columns:1fr; padding:36px 28px; gap:32px} }
+  .contact-card h2{font-size:clamp(28px,3.2vw,42px); line-height:1.1}
+  .contact-card p.l{color:var(--ink-soft); font-size:17px; line-height:1.7; margin-top:16px; max-width:520px}
+  .contact-actions{display:flex; flex-direction:column; gap:14px; align-items:stretch}
+  .contact-actions .btn{justify-content:flex-start; padding:18px 24px; font-size:16px; gap:14px}
+  .contact-actions .btn.btn-ghost{border-color:var(--line); background:var(--bg-2); color:var(--ink)}
+  .contact-actions .btn.btn-ghost:hover{border-color:var(--ink); background:var(--paper)}
+  .contact-actions .btn .lbl-sub{display:block; font-size:12.5px; color:rgba(255,255,255,.7); font-weight:400; margin-top:2px}
+  .contact-actions .btn-ghost .lbl-sub{color:var(--muted)}
+  .contact-actions .btn .meta{margin-inline-start:auto; font-size:13px; opacity:.85; font-weight:500}
+  .contact-detail-row{
+    display:flex; flex-wrap:wrap; gap:24px 32px;
+    margin-top:30px; padding-top:24px; border-top:1px solid var(--line-2);
+    font-size:14.5px; color:var(--ink-soft);
+  }
+  .contact-detail-row a{color:var(--ink); font-weight:600; transition:color .2s}
+  .contact-detail-row a:hover{color:var(--green-deep)}
+  .contact-detail-row .k{color:var(--muted); margin-inline-end:8px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:600}
+
+  /* ===== reveal anim ===== */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="top">
+  <div class="wrap row">
+    <a class="brand" href="#top" aria-label="לב רגוע — ליווי אישי לצרבת ורפלוקס">
+      <img class="logo" src="assets/logo.png" alt="לב רגוע" />
+    </a>
+    <div class="navlinks">
+      <a href="#method">השיטה</a>
+      <a href="#story">הסיפור שלי</a>
+      <a href="#includes">מה כולל הליווי</a>
+      <a href="#faq">שאלות נפוצות</a>
+    </div>
+    <a class="btn btn-wa" href="https://wa.me/972546671988?text=שלום%20אוראל%2C%20אני%20מעוניין%2Fת%20לשמוע%20פרטים%20על%20ליווי%20תזונתי%20ומנטלי%20לצרבת%20ורפלוקס" target="_blank" rel="noopener">
+      <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3 1.2 4.7 1.2h.1c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.6C3.6 7.4 7.4 3.6 12 3.6c2.2 0 4.3.9 5.9 2.5 1.6 1.6 2.5 3.7 2.5 5.9 0 4.6-3.8 8.3-8.4 8.3z"/></svg>
+      קביעת שיחת אבחון בוואטסאפ
+    </a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top" data-screen-label="01 Hero">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">מומחה מניסיון אישי · ליווי תזונה ואורח חיים</span>
+      <h1 style="margin-top:18px">
+        נמאס לך<br/>
+        שהצרבת <strong>מנהלת לך<br/>את החיים?</strong>
+      </h1>
+      <p class="lede">
+        אני עוזר לאנשים שסובלים מצרבת ורפלוקס לבנות שגרת תזונה ואורח חיים רגועה,
+        מותאמת אישית וברת־יישום — מתוך ניסיון אישי אמיתי.
+      </p>
+
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/972546671988?text=שלום%20אוראל%2C%20אני%20מעוניין%2Fת%20לשמוע%20פרטים%20על%20ליווי%20תזונתי%20ומנטלי%20לצרבת%20ורפלוקס" target="_blank" rel="noopener">
+          <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3 1.2 4.7 1.2h.1c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.6C3.6 7.4 7.4 3.6 12 3.6c2.2 0 4.3.9 5.9 2.5 1.6 1.6 2.5 3.7 2.5 5.9 0 4.6-3.8 8.3-8.4 8.3z"/></svg>
+          קביעת שיחת אבחון בוואטסאפ
+        </a>
+        <a class="btn btn-ghost" href="#method">
+          אני רוצה להבין איך זה עובד
+        </a>
+      </div>
+
+      <div class="trust">
+        <div class="trust-item"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ניסיון אישי אמיתי</div>
+        <div class="trust-item"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ליווי בגובה העיניים</div>
+        <div class="trust-item"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>תהליך מותאם אישית</div>
+        <div class="trust-item"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ללא קיצוניות</div>
+      </div>
+    </div>
+
+    <div style="position:relative">
+      <div class="hero-photo">
+        <img src="assets/mentor.png" alt="" />
+      </div>
+      <div class="hero-floater">
+        <span class="pulse"></span>
+        מקבל פניות חדשות השבוע
+      </div>
+      <div class="hero-card">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-11a7 7 0 0114 0c0 6.5-7 11-7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <div class="lbl">ליווי אחד על אחד</div>
+          <div class="val">בנייה משותפת של שגרה רגועה</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAIN ===================== -->
+<section class="s pain" id="pain" data-screen-label="02 Pain">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">אתה לא לבד</span>
+      <h2 style="margin-top:14px">אם זה נשמע מוכר —<br/>אתה לא לבד.</h2>
+      <p class="sub">הצרבת והרפלוקס לא רק שורפים בחזה. הם משתלטים על הראש, על הארוחות, ועל הזמן עם המשפחה. רוב מי שמגיע אליי מזהה את עצמו ברשימה הבאה.</p>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain-cards">
+        <div class="pain-card"><div class="num">01</div><h4>תחושת שריפה אחרי אוכל, גם אחרי ארוחה שנראתה לגיטימית</h4></div>
+        <div class="pain-card"><div class="num">02</div><h4>פחד לאכול בערב — או הימנעות מלצאת לארוחה חברתית</h4></div>
+        <div class="pain-card"><div class="num">03</div><h4>בלבול סביב מה מותר ומה אסור — כל מקור אומר משהו אחר</h4></div>
+        <div class="pain-card"><div class="num">04</div><h4>ניסיונות חוזרים לשנות תזונה לבד — בלי שיטה ובלי התמדה</h4></div>
+        <div class="pain-card"><div class="num">05</div><h4>תחושת חוסר שליטה — הגוף "מחליט" איך ירגיש היום</h4></div>
+        <div class="pain-card"><div class="num">06</div><h4>קושי ליהנות מארוחות פשוטות שפעם היו טבעיות</h4></div>
+      </div>
+
+      <div class="pain-photo">
+        <img src="assets/discomfort.png" alt="" />
+        <div class="quote">"בכל ארוחה אני שואלת את עצמי — האם זה הולך לחזור הערב?"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATIONAL ===================== -->
+<section class="s edu" id="edu" data-screen-label="03 Educational">
+  <div class="wrap">
+    <div class="edu-grid">
+      <div class="edu-img">
+        <img src="assets/anatomy.png" alt="המחשה אנטומית של רפלוקס והשוער הוושטי התחתון" />
+      </div>
+      <div>
+        <span class="eyebrow">מה בעצם קורה?</span>
+        <h2 style="margin:14px 0 24px">מה קורה כשחומציות<br/>עולה לוושט?</h2>
+        <p class="body">
+          בין הקיבה לוושט נמצא <b>השוער הוושטי התחתון</b> — מעין מחסום טבעי שאמור
+          לעזור למנוע מתוכן חומצי לעלות כלפי מעלה. כאשר המחסום הזה לא מתפקד
+          בצורה מיטבית, חומציות עלולה לעלות לכיוון הוושט וליצור תחושת צריבה,
+          אי־נוחות או לחץ.
+        </p>
+        <div class="term">
+          <span class="pill">המונח</span>
+          <span><b>השוער הוושטי התחתון</b> · Lower Esophageal Sphincter — שריר טבעתי בקצה התחתון של הוושט. שגרה רגועה, סדר אכילה ושעות הארוחות יכולים להשפיע על תחושת הנוחות סביבו.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STORY ===================== -->
+<section class="s story" id="story" data-screen-label="04 My Story">
+  <div class="wrap">
+    <div class="story-grid">
+      <div style="position:relative">
+        <div class="story-photo">
+          <img src="assets/mentor.png" alt="" />
+        </div>
+        <div class="story-quote">"</div>
+      </div>
+      <div class="story-text">
+        <span class="eyebrow">הסיפור שלי</span>
+        <h2 style="margin-top:14px">גם אני<br/>הייתי שם.</h2>
+        <p>
+          עברתי בעצמי תקופה שבה הצרבת השפיעה על האוכל, האנרגיה, מצב הרוח והביטחון
+          שלי. ניסיתי להבין מה נכון עבורי, מה מחמיר את התחושה, ואיך אפשר לבנות
+          שגרה שאפשר באמת להתמיד בה.
+        </p>
+        <p>
+          עם הזמן הבנתי שהפתרון לא נמצא רק ברשימת מאכלים אסורים — אלא בהתאמה
+          אישית, סדר, הקשבה לגוף ושינויים קטנים שנכנסים לחיים האמיתיים.
+        </p>
+        <p>
+          היום אני מעביר את הידע והניסיון שצברתי הלאה, כדי שאנשים אחרים לא
+          יצטרכו לעבור את הדרך הזו לבד.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== METHOD ===================== -->
+<section class="s method" id="method" data-screen-label="05 Method">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">השיטה</span>
+      <h2 style="margin-top:14px">תזונה, הרגלים<br/>וליווי אישי — בלי קיצוניות.</h2>
+      <p class="sub">ארבעה שלבים פשוטים ומעשיים. בלי דיאטות בלתי אפשריות, בלי רשימות עמוסות במאכלים אסורים. רק התאמה לחיים שלך.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>אבחון אישי</h3>
+        <p>מיפוי ההרגלים, סדר היום, הארוחות, השינה, הקפה והטריגרים האפשריים.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>תפריט מותאם אישית</h3>
+        <p>בניית תפריט ברור, פשוט ופרקטי שמתאים לחיים שלך — לא תפריט קיצוני שאי אפשר להחזיק.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>שגרת חיים רגועה יותר</h3>
+        <p>התאמות בארוחות ערב, זמני אכילה, שתייה, שינה והרגלים יומיומיים.</p>
+      </div>
+      <div class="step">
+        <span class="n">04</span>
+        <h3>ליווי ודיוק</h3>
+        <p>מעקב, התאמות ושיפור הדרגתי לפי מה שעובד בפועל עבורך.</p>
+      </div>
+    </div>
+
+    <div class="method-imgs">
+      <div><img src="assets/healthy-meal.png" alt="ארוחה מאוזנת" /></div>
+      <div><img src="assets/calm-woman.png" alt="ארוחה רגועה" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BEFORE / AFTER ===================== -->
+<section class="s ba" id="ba" data-screen-label="06 Transformation">
+  <div class="wrap">
+    <div class="s-head" style="margin-bottom:40px">
+      <span class="eyebrow">השינוי</span>
+      <h2 style="margin-top:14px">מהתחושה שהצרבת מנהלת אותך —<br/>לתחושת שליטה ורוגע.</h2>
+    </div>
+
+    <div class="ba-cards">
+      <div class="ba-card before">
+        <div class="ph"><img src="assets/discomfort.png" alt="" /></div>
+        <div class="body">
+          <span class="label">לפני</span>
+          <h3>הצרבת בראש כל היום</h3>
+          <p>בלבול, תסכול, פחד מארוחות, ניסיונות לבד, תחושת חוסר שליטה. כל ארוחה הופכת להימור — וכל ערב מתחיל בדאגה אם הלילה ירגיש בסדר.</p>
+        </div>
+      </div>
+      <div class="ba-card after">
+        <div class="ph"><img src="assets/calm-woman.png" alt="" /></div>
+        <div class="body">
+          <span class="label">אחרי</span>
+          <h3>שגרה רגועה ומאוזנת</h3>
+          <p>שגרה ברורה, תפריט מותאם, יותר ביטחון סביב אוכל, תחושת איזון ורוגע. הארוחות חוזרות להיות רגעים נעימים — לא מקור לדאגה.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ba-arrow">
+      <span class="ln"></span>
+      <span>שינוי הדרגתי, ללא הבטחות שווא</span>
+      <span class="ln"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIAL ===================== -->
+<section class="s test" id="testimonials" data-screen-label="07 Testimonials">
+  <div class="wrap">
+    <div class="s-head" style="margin-bottom:40px">
+      <span class="eyebrow">סיפורי שינוי</span>
+      <h2 style="margin-top:14px">אנשים שעברו את הדרך הזו.</h2>
+    </div>
+
+    <div class="test-card">
+      <div class="ph"><img src="assets/calm-woman.png" alt="" /></div>
+      <div class="body">
+        <div class="marks">"</div>
+        <blockquote>
+          מיכל הגיעה אליי אחרי תקופה ארוכה שבה הרגישה שהצרבת מנהלת לה את היום.
+          לדבריה, היא ניסתה כמה פעמים לשנות את התזונה לבד, אך לא הצליחה להתמיד.
+          היא גם הרגישה שהפתרונות שניסתה לא נתנו לה את תחושת האיזון שחיפשה.
+          אחרי שבנינו יחד תפריט ברור, פשוט ומותאם לחיים שלה — היא התחילה
+          להרגיש הרבה יותר בשליטה, רגועה ומאוזנת.
+        </blockquote>
+
+        <div class="test-tags">
+          <span class="test-tag b">לפני · בלבול וניסיונות חוזרים</span>
+          <span class="test-tag a">אחרי · שגרה מאוזנת ותחושת שליטה</span>
+        </div>
+
+        <div class="who">
+          <div class="av">מ</div>
+          <div>
+            <div class="nm">מיכל, 42</div>
+            <div class="meta">ליווי אישי · 4 חודשים</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="test-note">עדויות יוצגו באישור המצולמים בלבד.</p>
+  </div>
+</section>
+
+<!-- ===================== INCLUDES ===================== -->
+<section class="s incl" id="includes" data-screen-label="08 What's Included">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">מה כולל הליווי</span>
+      <h2 style="margin-top:14px">תהליך אחד, שבע נקודות מגע.</h2>
+      <p class="sub">לא קורס מקליט, לא רשימת מאכלים גנרית. ליווי אישי שמלווה אותך מהשיחה הראשונה ועד השגרה החדשה.</p>
+    </div>
+
+    <div class="incl-grid">
+      <div class="incl-card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>שיחת אבחון אישית בזום</h4><p>פגישה ראשונית רגועה להבין מה עובר עליך.</p></div>
+      </div>
+      <div class="incl-card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>מיפוי הרגלים וטריגרים</h4><p>זיהוי הדפוסים שמשפיעים על התחושה היומיומית.</p></div>
+      </div>
+      <div class="incl-card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>בניית תפריט מותאם אישית</h4><p>פשוט, ברור ומעשי — כזה שאפשר לחיות איתו.</p></div>
+      </div>
+      <div class="incl-card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div><h4>התאמות לשגרת ערב ושינה</h4><p>זמני ארוחה, מנוחה ומה שעוזר ללילה רגוע יותר.</p></div>
+      </div>
+      <div class="incl-card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>המלצות לאכילה רגועה יותר</h4><p>קצב, סדר וכמויות — לא רק "מה" אלא גם "איך".</p></div>
+      </div>
+      <div class="incl-card">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M22 11l-3 3-2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h4>ליווי בגובה העיניים</h4><p>אישי, פשוט ובלי שפה רפואית מאיימת.</p></div>
+      </div>
+      <div class="incl-card" style="grid-column: span 1">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div><h4>דיוקים לפי התקדמות</h4><p>התאמה שוטפת לפי מה שעובד בפועל עבורך.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY ME ===================== -->
+<section class="s why" id="why" data-screen-label="09 Why Me">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-photo"><img src="assets/mentor.png" alt="" /></div>
+      <div>
+        <span class="eyebrow">למה דווקא איתי</span>
+        <h2 style="margin:14px 0 36px">חמש סיבות, פשוטות וכנות.</h2>
+        <div class="why-list">
+          <div class="why-item"><span class="n">1</span><p>כי עברתי את זה בעצמי — לא רק קראתי על זה</p></div>
+          <div class="why-item"><span class="n">2</span><p>כי אני מבין את התסכול מבפנים, לא מהצד</p></div>
+          <div class="why-item"><span class="n">3</span><p>כי אני לא מאמין בקיצוניות — היא לא מחזיקה לאורך זמן</p></div>
+          <div class="why-item"><span class="n">4</span><p>כי המטרה היא לבנות שגרה שאפשר לחיות איתה</p></div>
+          <div class="why-item"><span class="n">5</span><p>כי התהליך אישי, ברור ומעשי — צעד אחר צעד</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="s cta" id="cta" data-screen-label="10 CTA">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#d6c08b">צעד ראשון</span>
+    <h2 style="margin-top:18px">אם הצרבת כבר לקחה ממך<br/>יותר מדי אנרגיה — זה הזמן<br/>להתחיל שינוי.</h2>
+    <p class="l">שיחת אבחון אישית, רגועה וללא התחייבות, כדי להבין מה עובר עליך והאם התהליך מתאים לך.</p>
+    <a class="btn btn-wa" href="https://wa.me/972546671988?text=שלום%20אוראל%2C%20אני%20מעוניין%2Fת%20לשמוע%20פרטים%20על%20ליווי%20תזונתי%20ומנטלי%20לצרבת%20ורפלוקס" target="_blank" rel="noopener" style="margin-top:36px; padding:18px 32px; font-size:16px">
+      <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3 1.2 4.7 1.2h.1c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.6C3.6 7.4 7.4 3.6 12 3.6c2.2 0 4.3.9 5.9 2.5 1.6 1.6 2.5 3.7 2.5 5.9 0 4.6-3.8 8.3-8.4 8.3z"/></svg>
+      קביעת שיחת אבחון בוואטסאפ
+    </a>
+    <p class="small">מספר המקומות לליווי אישי מוגבל כדי לשמור על יחס אישי.</p>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="s faq" id="faq" data-screen-label="11 FAQ">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div>
+        <span class="eyebrow">שאלות נפוצות</span>
+        <h2 style="margin-top:14px">דברים שכדאי<br/>לדעת מראש.</h2>
+        <div class="faq-disclaimer">
+          המידע והליווי אינם מהווים ייעוץ רפואי, אבחון או תחליף לטיפול אצל רופא.
+          אין לבצע שינוי תרופתי ללא התייעצות עם רופא.
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="q">
+          <summary>האם זה מחליף טיפול רפואי?
+            <span class="ic"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          </summary>
+          <div class="a">לא. הליווי אינו מחליף רופא, אבחון רפואי או טיפול רפואי. הוא נועד להשלים את התמונה דרך תזונה ואורח חיים, ובמקביל למעקב הרפואי שלך.</div>
+        </details>
+        <details class="q">
+          <summary>האם צריך להפסיק תרופות?
+            <span class="ic"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          </summary>
+          <div class="a">לא. אין לבצע שינוי תרופתי ללא התייעצות עם רופא. כל החלטה לגבי תרופות נשארת בידיים שלך ושל הרופא המטפל בלבד.</div>
+        </details>
+        <details class="q">
+          <summary>האם מקבלים תפריט?
+            <span class="ic"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          </summary>
+          <div class="a">כן. התהליך כולל התאמה תזונתית אישית לפי ההרגלים, סדר היום והתגובות שלך — לא תפריט גנרי שמתאים לכולם.</div>
+        </details>
+        <details class="q">
+          <summary>למי זה מתאים?
+            <span class="ic"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          </summary>
+          <div class="a">לאנשים שסובלים מצרבת או רפלוקס ורוצים לבנות שגרת תזונה ואורח חיים מאוזנת, ברורה וברת־יישום — מתוך תהליך אישי ולא רשימה כללית.</div>
+        </details>
+        <details class="q">
+          <summary>האם זה מתאים גם אם כבר ניסיתי לשנות תזונה לבד?
+            <span class="ic"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          </summary>
+          <div class="a">כן. הרבה אנשים יודעים בערך מה "כדאי" לעשות, אבל מתקשים לבנות שיטה שמתאימה לחיים שלהם. כאן נכנס הליווי האישי — בונים יחד שגרה שמחזיקה.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="s contact" id="contact" data-screen-label="12 Contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <span class="eyebrow">צרו קשר</span>
+        <h2 style="margin-top:14px">מתחילים בשיחת<br/>אבחון אישית.</h2>
+        <p class="l">שלחו לי הודעה בוואטסאפ או במייל, ונבדוק יחד אם הליווי מתאים לכם. אני חוזר לכל פנייה אישית, בלי לחץ ובלי התחייבות.</p>
+
+        <div class="contact-detail-row">
+          <div>
+            <span class="k">שם</span>
+            <span style="color:var(--ink); font-weight:600">אוראל</span>
+          </div>
+          <div>
+            <span class="k">טלפון</span>
+            <a href="tel:0546671988">054-667-1988</a>
+          </div>
+          <div>
+            <span class="k">מייל</span>
+            <a href="mailto:orele3050@gmail.com?subject=פנייה%20מהאתר%20בנושא%20ליווי%20צרבת%20ורפלוקס">orele3050@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-actions">
+        <a class="btn btn-wa" href="https://wa.me/972546671988?text=שלום%20אוראל%2C%20אני%20מעוניין%2Fת%20לשמוע%20פרטים%20על%20ליווי%20תזונתי%20ומנטלי%20לצרבת%20ורפלוקס" target="_blank" rel="noopener">
+          <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3 1.2 4.7 1.2h.1c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.6C3.6 7.4 7.4 3.6 12 3.6c2.2 0 4.3.9 5.9 2.5 1.6 1.6 2.5 3.7 2.5 5.9 0 4.6-3.8 8.3-8.4 8.3z"/></svg>
+          <span>שליחה בוואטסאפ<span class="lbl-sub">תגובה מהירה בטווח שעות היום</span></span>
+          <span class="meta">054-667-1988</span>
+        </a>
+        <a class="btn btn-ghost" href="mailto:orele3050@gmail.com?subject=פנייה%20מהאתר%20בנושא%20ליווי%20צרבת%20ורפלוקס">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>שליחת מייל<span class="lbl-sub">מתאים לשאלה מפורטת יותר</span></span>
+          <span class="meta">orele3050@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer data-screen-label="12 Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="לב רגוע">
+          <img class="logo" src="assets/logo.png" alt="לב רגוע" />
+        </a>
+        <p style="margin-top:18px; max-width:420px; font-size:14.5px; line-height:1.7">
+          ליווי תזונה ואורח חיים לאנשים שסובלים מצרבת ורפלוקס — מתוך ניסיון אישי אמיתי, בגובה העיניים, בלי קיצוניות.
+        </p>
+      </div>
+      <div>
+        <h4>איצירת קשר</h4>
+        <ul>
+          <li style="color:#f4ecdb; font-weight:600">אוראל</li>
+          <li><a href="tel:0546671988">טלפון: 054-667-1988</a></li>
+          <li><a href="mailto:orele3050@gmail.com?subject=פנייה%20מהאתר%20בנושא%20ליווי%20צרבת%20ורפלוקס">מייל: orele3050@gmail.com</a></li>
+          <li><a href="https://wa.me/972546671988" target="_blank" rel="noopener">וואטסאפ: 054-667-1988</a></li>
+        </ul>
+      </div>
+      <div class="foot-cta">
+        <h4>בואו נדבר</h4>
+        <ul>
+          <li>התקשרות חזרה תוך 24 שעות</li>
+          <li>שיחת אבחון ראשונית — ללא התחייבות</li>
+        </ul>
+        <a class="btn btn-wa" href="https://wa.me/972546671988?text=שלום%20אוראל%2C%20אני%20מעוניין%2Fת%20לשמוע%20פרטים%20על%20ליווי%20תזונתי%20ומנטלי%20לצרבת%20ורפלוקס" target="_blank" rel="noopener" style="margin-top:18px">
+          <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3 1.2 4.7 1.2h.1c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.6C3.6 7.4 7.4 3.6 12 3.6c2.2 0 4.3.9 5.9 2.5 1.6 1.6 2.5 3.7 2.5 5.9 0 4.6-3.8 8.3-8.4 8.3z"/></svg>
+          קביעת שיחה
+        </a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div class="disc">
+        <strong style="color:#bdb09a">גילוי נאות:</strong>
+        המידע באתר והליווי אינם מהווים ייעוץ רפואי, אבחון או תחליף לטיפול אצל רופא.
+        אין לבצע שינוי תרופתי ללא התייעצות עם רופא.
+      </div>
+      <div>© 2026 לב רגוע · כל הזכויות שמורות</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== FLOATING WHATSAPP ===================== -->
+<a class="wa-float" href="https://wa.me/972546671988?text=שלום%20אוראל%2C%20אני%20מעוניין%2Fת%20לשמוע%20פרטים%20על%20ליווי%20תזונתי%20ומנטלי%20לצרבת%20ורפלוקס" target="_blank" rel="noopener" aria-label="דברו איתי בוואטסאפ">
+  <span class="wa-pulse"></span>
+  <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3 1.2 4.7 1.2h.1c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.6C3.6 7.4 7.4 3.6 12 3.6c2.2 0 4.3.9 5.9 2.5 1.6 1.6 2.5 3.7 2.5 5.9 0 4.6-3.8 8.3-8.4 8.3z"/></svg>
+  דברו איתי בוואטסאפ
+</a>
+
+<script>
+  // gentle reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.s-head, .pain-card, .step, .incl-card, .why-item, .ba-card, .test-card, .hero-photo, .hero .ctas, .hero .trust')
+    .forEach(el=>{ el.classList.add('reveal'); io.observe(el); });
+</script>
+
+</body>
+</html>
